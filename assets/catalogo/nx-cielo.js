@@ -29,7 +29,7 @@
   (function () {
     const PW = 2576, PH = 1209, r = box.getBoundingClientRect(); if (!r.width || !r.height) return;
     let sc = r.width / PW, ox = 0;
-    if (r.width / r.height < PW / PH) { sc = r.height / PH; ox = (r.width - PW * sc) * 0.44; }
+    if (r.width / r.height < PW / PH) { sc = r.height / PH; ox = (r.width - PW * sc) * 0.60; }
     const mx = x => (x * PW * sc + ox) / r.width, k = PW * sc / r.width, cl = v => Math.min(.94, Math.max(.06, v));
     G.mx = x => cl(mx(x)); G.k = k;
     G.sol = [mx(G.sol[0]), G.sol[1]]; G.hacia = [mx(G.hacia[0]), G.hacia[1]];
