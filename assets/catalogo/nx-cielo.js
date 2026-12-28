@@ -25,6 +25,17 @@
       { x: 0.90, y: 0.45, w: 0.24, h: 0.13 }
     ]
   };
+  // En celular la foto se recorta por los costados (alto completo, centrada en la moto): se reubican las coordenadas
+  (function () {
+    const PW = 2576, PH = 1209, r = box.getBoundingClientRect(); if (!r.width || !r.height) return;
+    let sc = r.width / PW, ox = 0;
+    if (r.width / r.height < PW / PH) { sc = r.height / PH; ox = (r.width - PW * sc) * 0.44; }
+    const mx = x => (x * PW * sc + ox) / r.width, k = PW * sc / r.width, cl = v => Math.min(.94, Math.max(.06, v));
+    G.mx = x => cl(mx(x)); G.k = k;
+    G.sol = [mx(G.sol[0]), G.sol[1]]; G.hacia = [mx(G.hacia[0]), G.hacia[1]];
+    G.picos = G.picos.map(p => ({ x: cl(mx(p.x)), y: p.y, w: Math.min(.5, p.w * k), h: p.h }));
+  })();
+  if (!G.mx) { G.mx = x => x; G.k = 1; }
   const ang = Math.atan2(G.hacia[0] - G.sol[0], (G.hacia[1] - G.sol[1]) * 0.469) * 180 / Math.PI; // 0.469 = alto/ancho
   const css = `
   #nxcat .nxcv{position:absolute;inset:0;pointer-events:none}
@@ -116,8 +127,8 @@
   function nuevoRayo() {
     // rayo fotográfico lejano sobre la cordillera, a un costado de la moto
     const r = RAYOS[Math.floor(Math.random() * RAYOS.length)];
-    const izq = Math.random() < .5, h = r.h * H, w = h * r.r;
-    const cx = (izq ? azar(.08, .27) : azar(.7, .92)) * W, top = (r.nube ? azar(.17, .24) : azar(.17, .22)) * H;
+    const izq = Math.random() < .5, h = r.h * H * Math.max(1, G.k * .6), w = h * r.r;
+    const cx = G.mx(izq ? azar(.08, .27) : azar(.7, .92)) * W, top = (r.nube ? azar(.17, .24) : azar(.17, .22)) * H;
     Object.assign(sprite.style, { left: (cx - w / 2) + 'px', top: top + 'px', width: w + 'px', height: h + 'px',
       transform: Math.random() < .5 ? 'scaleX(-1)' : 'none' });
     sprite.src = base + r.f;
@@ -188,7 +199,7 @@
     if (!v && vivo) { vivo = false; clearTimeout(reloj); timers.forEach(clearTimeout); }
   });
   new ResizeObserver(armar).observe(box);
-  armar(); requestAnimationFrame(cuadro); siguiente(); vis.observe(box);
+  vivo = false; armar(); vis.observe(box);
 }
 
   var n = 0, t = setInterval(function () {
