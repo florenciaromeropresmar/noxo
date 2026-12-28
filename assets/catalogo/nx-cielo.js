@@ -27,16 +27,16 @@
   };
   const ang = Math.atan2(G.hacia[0] - G.sol[0], (G.hacia[1] - G.sol[1]) * 0.469) * 180 / Math.PI; // 0.469 = alto/ancho
   const css = `
-  .nxc{position:absolute;inset:0;pointer-events:none}
-  .nxc-nubes{background:inherit;
+  #nxcat .nxcv{position:absolute;inset:0;pointer-events:none}
+  #nxcat .nxcv-nubes{background:inherit;
     -webkit-mask:linear-gradient(#000 0,#000 30%,transparent 50%);mask:linear-gradient(#000 0,#000 30%,transparent 50%);
-    animation:nxcDeriva 70s ease-in-out infinite alternate;transform-origin:50% 30%}
-  @keyframes nxcDeriva{from{transform:translateX(-.6%) scale(1.03)}to{transform:translateX(.6%) scale(1.045)}}
-  .nxc-tono{background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(18,28,44,.55) 38%,rgba(12,18,28,.5) 70%,rgba(0,0,0,0) 100%);
+    animation:nxcvDeriva 70s ease-in-out infinite alternate;transform-origin:50% 30%}
+  @keyframes nxcvDeriva{from{transform:translateX(-.6%) scale(1.03)}to{transform:translateX(.6%) scale(1.045)}}
+  #nxcat .nxcv-tono{background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(18,28,44,.55) 38%,rgba(12,18,28,.5) 70%,rgba(0,0,0,0) 100%);
     mix-blend-mode:multiply;opacity:0;transition:opacity 5s ease}
-  .nxc-calido{background:radial-gradient(48% 55% at ${G.sol[0]*100}% ${G.sol[1]*100+12}%,rgba(255,236,196,.55),rgba(255,236,196,0) 70%);
+  #nxcat .nxcv-calido{background:radial-gradient(48% 55% at ${G.sol[0]*100}% ${G.sol[1]*100+12}%,rgba(255,236,196,.55),rgba(255,236,196,0) 70%);
     mix-blend-mode:soft-light;opacity:0;transition:opacity 6s ease}
-  .nxc-haz{mix-blend-mode:screen;filter:blur(5px);opacity:0;transition:opacity 6s ease;
+  #nxcat .nxcv-haz{mix-blend-mode:screen;filter:blur(5px);opacity:0;transition:opacity 6s ease;
     background:
       conic-gradient(from ${180-ang-9}deg at ${G.sol[0]*100}% ${G.sol[1]*100}%,
         transparent 0deg,rgba(255,247,226,.5) 2deg,transparent 3.6deg,rgba(255,247,226,.32) 5.4deg,transparent 7deg,
@@ -44,38 +44,38 @@
         rgba(255,247,226,.44) 15.8deg,transparent 18deg,transparent 360deg);
     -webkit-mask:radial-gradient(60% 70% at ${G.sol[0]*100}% ${G.sol[1]*100}%,#000 0,rgba(0,0,0,.7) 35%,transparent 72%);
     mask:radial-gradient(60% 70% at ${G.sol[0]*100}% ${G.sol[1]*100}%,#000 0,rgba(0,0,0,.7) 35%,transparent 72%);
-    transform-origin:${G.sol[0]*100}% ${G.sol[1]*100}%;animation:nxcRespira 9s ease-in-out infinite alternate}
-  @keyframes nxcRespira{from{transform:rotate(-1.2deg);filter:blur(5px) brightness(.9)}to{transform:rotate(1.2deg);filter:blur(6px) brightness(1.15)}}
-  .nxc-flash{opacity:0;mix-blend-mode:screen}
-  .nxc-velo{opacity:0;transition:opacity 7s ease;mix-blend-mode:screen;background:${G.picos.map(p=>`radial-gradient(${p.w*55}% ${p.h*85}% at ${p.x*100}% ${p.y*100}%,rgba(236,242,250,.34),rgba(236,242,250,0) 70%)`).join(',')}}
-  [data-clima=nieve] .nxc-velo{opacity:1}
-  .nxc-agua{-webkit-mask:linear-gradient(transparent 0,transparent 12%,#000 30%,#000 100%);mask:linear-gradient(transparent 0,transparent 12%,#000 30%,#000 100%)}
-  .nxc-rayo{position:absolute;pointer-events:none;mix-blend-mode:screen;opacity:0;filter:saturate(.85)}
-  .nxc-nieve{opacity:0;transition:opacity 5s ease;mix-blend-mode:screen;background:url(${base}nieve_cortina.webp) 0 0/42vw auto repeat;
-    animation:nxcNieva 22s linear infinite}
-  .nxc-nieve.lejos{background-size:26vw auto;animation-duration:30s;filter:blur(.6px)}
-  @keyframes nxcNieva{from{background-position:0 0}to{background-position:-6vw 100vw}}
-  [data-clima=nieve] .nxc-nieve{opacity:.9}
-  [data-clima=nieve] .nxc-nieve.lejos{opacity:.75}
-  [data-clima=lluvia] .nxc-tono{opacity:.75}
-  [data-clima=tormenta] .nxc-tono{opacity:1}
-  [data-clima=escampa] .nxc-haz,[data-clima=sol] .nxc-haz{opacity:.62}
-  [data-clima=escampa] .nxc-haz{opacity:.95}
-  [data-clima=escampa] .nxc-calido{opacity:1}
-  [data-clima=sol] .nxc-calido{opacity:.55}
-  [data-clima=nieve] .nxc-haz{opacity:.3}
-  [data-clima=nieve] .nxc-tono{opacity:.25}`;
+    transform-origin:${G.sol[0]*100}% ${G.sol[1]*100}%;animation:nxcvRespira 9s ease-in-out infinite alternate}
+  @keyframes nxcvRespira{from{transform:rotate(-1.2deg);filter:blur(5px) brightness(.9)}to{transform:rotate(1.2deg);filter:blur(6px) brightness(1.15)}}
+  #nxcat .nxcv-flash{opacity:0;mix-blend-mode:screen}
+  #nxcat .nxcv-velo{opacity:0;transition:opacity 7s ease;mix-blend-mode:screen;background:${G.picos.map(p=>`radial-gradient(${p.w*55}% ${p.h*85}% at ${p.x*100}% ${p.y*100}%,rgba(236,242,250,.34),rgba(236,242,250,0) 70%)`).join(',')}}
+  #nxcat [data-clima=nieve] .nxcv-velo{opacity:1}
+  #nxcat .nxcv-agua{-webkit-mask:linear-gradient(transparent 0,transparent 12%,#000 30%,#000 100%);mask:linear-gradient(transparent 0,transparent 12%,#000 30%,#000 100%)}
+  #nxcat .nxcv-rayo{position:absolute;pointer-events:none;mix-blend-mode:screen;opacity:0;filter:saturate(.85)}
+  #nxcat .nxcv-nieve{opacity:0;transition:opacity 5s ease;mix-blend-mode:screen;background:url(${base}nieve_cortina.webp) 0 0/42vw auto repeat;
+    animation:nxcvNieva 22s linear infinite}
+  #nxcat .nxcv-nieve.lejos{background-size:26vw auto;animation-duration:30s;filter:blur(.6px)}
+  @keyframes nxcvNieva{from{background-position:0 0}to{background-position:-6vw 100vw}}
+  #nxcat [data-clima=nieve] .nxcv-nieve{opacity:.9}
+  #nxcat [data-clima=nieve] .nxcv-nieve.lejos{opacity:.75}
+  #nxcat [data-clima=lluvia] .nxcv-tono{opacity:.75}
+  #nxcat [data-clima=tormenta] .nxcv-tono{opacity:1}
+  #nxcat [data-clima=escampa] .nxcv-haz,#nxcat [data-clima=sol] .nxcv-haz{opacity:.62}
+  #nxcat [data-clima=escampa] .nxcv-haz{opacity:.95}
+  #nxcat [data-clima=escampa] .nxcv-calido{opacity:1}
+  #nxcat [data-clima=sol] .nxcv-calido{opacity:.55}
+  #nxcat [data-clima=nieve] .nxcv-haz{opacity:.3}
+  #nxcat [data-clima=nieve] .nxcv-tono{opacity:.25}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
-  const capa = (cls, tag = 'div') => { const d = document.createElement(tag); d.className = 'nxc ' + cls; return d; };
-  const nubes = capa('nxc-nubes'), tono = capa('nxc-tono'), calido = capa('nxc-calido'),
-        haz = capa('nxc-haz'), flash = capa('nxc-flash'), velo = capa('nxc-velo'), cv = capa('nxc-agua', 'canvas');
+  const capa = (cls, tag = 'div') => { const d = document.createElement(tag); d.className = 'nxcv ' + cls; return d; };
+  const nubes = capa('nxcv-nubes'), tono = capa('nxcv-tono'), calido = capa('nxcv-calido'),
+        haz = capa('nxcv-haz'), flash = capa('nxcv-flash'), velo = capa('nxcv-velo'), cv = capa('nxcv-agua', 'canvas');
   box.prepend(cv); box.prepend(velo); box.prepend(flash); box.prepend(haz); box.prepend(calido); box.prepend(tono); box.prepend(nubes);
   const mascara = G.picos.map(p => `radial-gradient(${p.w*52}% ${p.h*95}% at ${p.x*100}% ${(p.y - p.h*.15)*100}%,#000 0,rgba(0,0,0,.6) 45%,transparent 75%)`).join(',');
   for (const k of ['lejos', 'cerca']) {
-    const n = capa('nxc-nieve ' + k); n.style.webkitMaskImage = n.style.maskImage = mascara; box.insertBefore(n, cv);
+    const n = capa('nxcv-nieve ' + k); n.style.webkitMaskImage = n.style.maskImage = mascara; box.insertBefore(n, cv);
   }
-  const sprite = document.createElement('img'); sprite.className = 'nxc-rayo'; sprite.alt = ''; box.insertBefore(sprite, cv);
+  const sprite = document.createElement('img'); sprite.className = 'nxcv-rayo'; sprite.alt = ''; box.insertBefore(sprite, cv);
   const RAYOS = [ { f: 'rayo_a.webp', r: 380/670, h: .30 }, { f: 'rayo_d.webp', r: 340/560, h: .27 },
                   { f: 'rayo_c.webp', r: 280/220, h: .11 }, { f: 'rayo_b.webp', r: 470/260, h: .14, nube: 1 } ];
   RAYOS.forEach(r => { const i = new Image(); i.src = base + r.f; });
